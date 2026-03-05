@@ -43,7 +43,8 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 30px 0;
+    padding: 20px 24px;
+    /* Ajustado padding: más compacto y con espacio lateral */
     position: sticky;
     top: 0;
     z-index: 100;
@@ -60,6 +61,8 @@ h1 {
     letter-spacing: -1px;
     background: linear-gradient(45deg, #fff, #1d9bf0);
     -webkit-background-clip: text;
+    background-clip: text;
+    /* Añadido para compatibilidad */
     -webkit-text-fill-color: transparent;
 }
 
@@ -104,6 +107,24 @@ h1 {
         opacity: 1;
         transform: translateY(0) scale(1);
     }
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.post-author {
+    font-weight: 800;
+    color: white;
+    font-size: 15px;
+}
+
+.post-date {
+    color: var(--text-dim);
+    font-size: 13px;
 }
 
 .post p {

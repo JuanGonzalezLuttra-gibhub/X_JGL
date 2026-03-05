@@ -84,8 +84,18 @@ const render = async (view) => {
             container.innerHTML = posts.map(post => {
                 const isLiked = post.likes?.some(l => l.device_id === DEVICE_ID);
                 const isAuthor = post.author_id === DEVICE_ID;
+                const date = new Date(post.created_at).toLocaleString([], {
+                    day: '2-digit',
+                    month: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
                 return `
                     <div class="post">
+                        <div class="post-header">
+                            <span class="post-author">@${post.author_id.substring(0, 8)}</span>
+                            <span class="post-date">• ${date}</span>
+                        </div>
                         <p>${post.content}</p>
                         <div class="post-actions">
                             <button class="action-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${post.id}')">
